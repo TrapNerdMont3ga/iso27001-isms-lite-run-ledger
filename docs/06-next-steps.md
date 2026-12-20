@@ -22,7 +22,7 @@ owner: Lamont
 | D9 | Hands-on evidence | Owner runs the checks, or support prepares them | **Decided 2026-12-20: owner runs the three checks from the runbook, on synthetic copies** |
 | D10 | Which machine holds the local store | Owner's Mac, or the Ubuntu VM in UTM | **Resolved 2026-12-20: neither.** The production ledger, its backups and the tooling are on a shared, persistent Linux workspace used by the owner's AI assistants (local, not cloud storage) |
 | D11 | Backup location and medium outside the ledger folder and the shared workspace | Reuse an existing external drive, buy one (needs spend approval), or accept the risk | **Deferred by owner 2026-12-20: decide later.** R-15 and ISO-14 stay Open |
-| D12 | Which AI assistants may write to the production ledger | Confirm the custodian (finance assistant) and any others | **Decided 2026-12-20: only the finance assistant and the matcher.** Procedural rule, no technical enforcement (ISO-15, ISO-17) |
+| D12 | Which AI assistants may write to the production ledger | Confirm the custodian (finance assistant) and any others | **Decided 2026-12-20, 11:46 AM ET: the finance assistant is the only writer.** The matcher only suggests matches and never writes. Procedural rule, no technical enforcement (ISO-15, ISO-17) |
 | D13 | Tightening production ledger permissions | Approve a change, or accept and record | **Approved and done:** verified 2026-12-20 11:41 AM ET, folder 700, ledger and backups 600 (ISO-16 Closed) |
 | D14 | Workspace replacement during maintenance | Confirm what a replacement keeps | **Open.** Assumption, R-17 |
 

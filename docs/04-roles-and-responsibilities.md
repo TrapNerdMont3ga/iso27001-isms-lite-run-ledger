@@ -17,8 +17,8 @@ Roles are named by function so no personal names appear.
 |---|---|---|
 | ISMS owner / top management | Business owner | Approves scope, policy, risk acceptance, storage, spend, sharing and publication. Reviews the ISMS (management review). Owns all risks |
 | Records owner | Business owner | Set the retention length (7 years, decided 2026-12-20); decides disposal and what counts as tax support |
-| Finance reviewer and ledger custodian | Finance assistant (under the owner) | Maintains the production CSV run ledger as custodian; the owner remains the owner. One of the two allowed writers of the production ledger (owner decision 2026-12-20). Reads match reports and flags; drafts dispute language. Cannot send, pay, change storage or retention settings |
-| Matcher (technical operator's tooling) | Matcher tooling run by technical support | The other allowed writer of the production ledger (owner decision 2026-12-20). Note: the earlier ledger design said the matcher writes only a separate match report; the owner should confirm whether the matcher writes the ledger itself |
+| Finance reviewer and ledger custodian | Finance assistant (under the owner) | Maintains the production CSV run ledger as custodian; the owner remains the owner. The only writer to the production ledger (owner decision 2026-12-20, 11:46 AM ET). Reads match reports and flags; drafts dispute language. Cannot send, pay, change storage or retention settings |
+| Matcher (technical operator's tooling) | Matcher tooling run by technical support | Only suggests matches and never writes to the production ledger (owner decision 2026-12-20, 11:46 AM ET). It writes a separate match report |
 | Other AI assistants | Other assistants sharing the workspace | All assistants run as the same OS account, so they could technically write the ledger. Procedural rule: they must not write to the production ledger (ISO-15) |
 | Technical operator | Technical support (under the owner) | Runs and maintains parsers, hasher and matcher; proposes changes; collects sanitized evidence. No retention-bypass rights by default |
 | Internal auditor | To be decided (should not audit their own work) | Runs the internal audit (clause 9.2) and reports findings |
@@ -26,7 +26,7 @@ Roles are named by function so no personal names appear.
 
 ## Production ledger writer rule (owner decision, 2026-12-20)
 
-- Only the **finance assistant** and the **matcher** may write to the production ledger.
+- The **finance assistant** is the **only** writer to the production ledger (owner decision 2026-12-20, 11:46 AM ET). The matcher only suggests matches and never writes.
 - This is an **administrative/procedural control**: a documented rule plus review. It is **not** technically enforced, because every AI assistant runs as the same OS account.
 - Folder 700 and file 600 permissions (verified 2026-12-20 11:41 AM ET) block other local accounts, not other assistants.
 - Planned detective control: a hash and diff check of the ledger after each write, recorded in a change log and reviewed (ISO-17).
@@ -44,7 +44,7 @@ Roles are named by function so no personal names appear.
 | Maintain risk register | A | C | R | I |
 | Storage and backup-medium decisions | A/R | C | C | I |
 | Access review | A | I | R | C |
-| Maintain the production ledger | A | R (custodian, allowed writer) | R (matcher, allowed writer) | I |
+| Maintain the production ledger | A | R (custodian, only allowed writer) | C (matcher suggests matches only, never writes) | I |
 | Review ledger changes (change log) | A | R | C | C |
 | Backup and restore test | A | C | R | C |
 | Log and hash review | A | C | R | C |
