@@ -60,8 +60,8 @@ def check_refs(rows, col, key, risk_ids=None):
                 errors.append(f"{r[key]}: unknown Annex A ref {c}")
 
 _, risks = load("risk-register.csv")
-if not 8 <= len(risks) <= 15:
-    errors.append(f"risk register has {len(risks)} risks, expected 8-15")
+if not 8 <= len(risks) <= 20:
+    errors.append(f"risk register has {len(risks)} risks, expected 8-20")
 risk_ids = {r["risk_id"] for r in risks}
 def level(s):
     return "Low" if s <= 4 else "Medium" if s <= 9 else "High" if s <= 16 else "Critical"

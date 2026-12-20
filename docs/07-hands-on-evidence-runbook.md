@@ -14,10 +14,12 @@ costs money, needs an account, or changes any setting outside a practice folder 
 
 ## Before you start
 
-**Assumption to confirm.** "Local-only storage" does not say which machine holds the ledger: your Mac, or the Ubuntu VM.
-This runbook **assumes the checks run [IN THE VM]** (Ubuntu 24.04 arm64 in UTM), because the VM is the lab machine used for earlier projects.
-The Mac is used only to take screenshots. If the ledger really lives on your Mac, tell us and we will add a Mac version of the commands
-(the Mac uses `shasum -a 256` instead of `sha256sum`, and `stat -f` instead of `stat -c`).
+**Practice run only.** This is a **practice run in the Ubuntu VM (Ubuntu 24.04 arm64 in UTM) on synthetic data**.
+The production run ledger is **not** on your Mac or in the VM. It is on a shared, persistent Linux workspace used by your AI assistants
+(local, not cloud storage). Nothing in this runbook reads, copies or changes the real ledger. Results from this practice run show that you can
+perform the checks; they do not by themselves prove how the production ledger is protected.
+
+The commands are written for the VM. Your Mac is used only to start the VM, take screenshots and collect the evidence files.
 
 **Ground rules**
 

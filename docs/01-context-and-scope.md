@@ -32,9 +32,13 @@ The ledger never decides pay, files a dispute or sends mail.
 | Issue | Effect on information security |
 |---|---|
 | One-person business; the owner also drives long hours | Little time for security tasks; controls must be simple and scheduled. Segregation of duties is limited (see doc 04) |
-| Business records double as tax evidence | Records must stay intact and readable for 3 to 7 years |
+| Business records double as tax evidence | Records must stay intact and readable for the 7-year retention period (owner decision 2026-12-20) |
 | Ledger is a Phase 0 local prototype | Most controls are designed, not yet operating |
 | Storage is local-only (owner decision 2026-12-20; no cloud drive, no S3) | Access relies on local user accounts and file permissions; there is no retention lock, and backups and any offsite copy must be arranged locally (risk R-15) |
+| Ledger location (correction 2026-12-20) | The production CSV ledger, its backups and the matcher/intake tooling are on a shared, persistent Linux workspace used by the owner's AI assistants (local, not cloud storage). It is not on the owner's Mac or in the lab VM. The owner owns the ledger; the finance assistant maintains it as custodian |
+| Backups sit in the same folder as the ledger | A folder-level loss takes the ledger and its backups together (R-15) |
+| Several AI assistants share the workspace | Which assistants can write to the ledger is an unverified assumption (R-16) |
+| Workspace maintenance | Whether a workspace replacement could remove the ledger folder is an unverified assumption (R-17) |
 | Free Tier / no-spend rule | Prefer built-in and open-source controls; any paid storage needs owner approval |
 
 **External issues**

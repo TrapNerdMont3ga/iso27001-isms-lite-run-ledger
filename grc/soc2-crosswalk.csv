@@ -36,7 +36,7 @@ Availability,A1.1,Manage capacity and demand,A.8.6;A.8.14,Relevant: records must
 Availability,A1.2,"Environmental protection, backup and recovery",A.7.5;A.8.13;A.5.30,Relevant: originals are tax support,Planned,"POA&M ISO-04; Local-only storage: no offsite copy yet (R-15, ISO-14)"
 Availability,A1.3,Test recovery plan,A.5.30;A.8.13,Relevant,Planned,POA&M ISO-04
 Confidentiality,C1.1,Identify and protect confidential information,A.5.12;A.5.13;A.5.33;A.5.34;A.8.24,Relevant: settlements and pay data are confidential,Partial,Classification described; encryption local-only storage decided 2026-12-20
-Confidentiality,C1.2,Dispose of confidential information,A.8.10;A.7.14;A.5.33,Relevant,Planned,Retention length pending
+Confidentiality,C1.2,Dispose of confidential information,A.8.10;A.7.14;A.5.33,Relevant,Planned,Retention decided: 7 years (owner decision 2026-12-20); disposal procedure not yet written; no retention lock on local storage
 Processing Integrity,PI1.1,Quality of information for processing,A.8.26;A.5.37,Relevant: ledger accuracy drives pay checks,Partial,"Design rules: printed amounts only, blanks stay blank"
 Processing Integrity,PI1.2,Complete and accurate inputs,A.8.26;A.8.33,Relevant: OCR and TEST documents,Partial,OCR flag and TEST exclusion designed
 Processing Integrity,PI1.3,"Processing is complete, accurate and timely",A.8.26;A.8.29,Relevant: Thursday matching,Partial,Prototype matcher with tests

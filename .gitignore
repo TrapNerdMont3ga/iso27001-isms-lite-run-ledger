@@ -8,3 +8,6 @@ store/
 __pycache__/
 *.pyc
 *.bak
+
+# Internal note with exact paths: never commit or publish
+INTERNAL-*

@@ -39,8 +39,8 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 | In-scope system | Run ledger: intake, parsers, hashed store, CSV ledger, Thursday settlement matcher |
 | Ledger build state | Phase 0 local prototype (design, parsers, local hashed store, matcher, tests). Email intake automation and any connector access are **designed only, not built** |
 | Ledger storage | **Local-only** (owner decision, 2026-12-20): no cloud drive and no S3. The controls that were waiting on this decision are resolved for local storage; backup, offsite-copy and retention gaps stay Partial or Planned (risk R-15, POA&M ISO-14) |
-| Retention need | 3 to 7 years for tax, fuel-tax (IFTA) and per-diem support; exact length **still pending owner decision** (the 2026-12-20 answer settled storage only) |
-| Locations | Owner's own devices and local storage. Which machine holds the local store (owner's Mac or the Ubuntu VM) is **to be confirmed**. Email intake uses the owner's email provider |
+| Retention | **7 years** (owner decision, 2026-12-20) for ledger records. Local-only storage has no retention lock, so keeping records for 7 years relies on backups, permissions and procedures, which stay Partial or Planned (R-07, R-15, POA&M ISO-14) |
+| Locations | The production CSV run ledger, its backups and the matcher/intake tooling are on a shared, persistent Linux workspace used by the owner's AI assistants (local, not cloud storage). Correction recorded 2026-12-20: the ledger is **not** on the owner's Mac or in the lab VM. The owner owns the ledger; the finance assistant is its custodian. Email intake uses the owner's email provider |
 | Interfaces (designed, not enabled) | Owner's email inbox (intake label/filter), document-capture app, carrier settlement sender |
 | Data in this repository | **Synthetic examples only.** No real settlements, load numbers, amounts, names, addresses or account details |
 | Assessment basis | ISO/IEC 27001:2022 clauses 4 to 10 and Annex A (2022); SOC 2 Trust Services Criteria as a crosswalk only |
@@ -53,8 +53,8 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 - The CSV run ledger, match reports and exception flags.
 - Parser, hasher and matcher code and its configuration.
 - Endpoints used to capture, send or review ledger documents (owner phone and computer).
-- Accounts that can reach ledger data (email account, local user accounts on the machine holding the store).
-- The people who use or support the ledger (owner, finance reviewer, technical support).
+- Accounts and AI assistants that can reach ledger data (email account, accounts and assistants on the shared assistant workspace).
+- The people and AI assistants who use or support the ledger (owner, finance assistant as custodian, technical support).
 
 ### Out of scope
 
@@ -73,20 +73,23 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 | Statement of Applicability (93 controls) | Draft; **0 Implemented**, 22 Partial, 63 Planned, 8 Not applicable (each exclusion justified in the SoA) |
 | SOC 2 crosswalk | Draft mapping only; not a SOC 2 report |
 | POA&M | Draft; all items Open |
-| Hands-on evidence | **None collected yet.** Owner chose to run the three checks himself from [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md), on synthetic copies only |
+| Hands-on evidence | **None collected yet.** Owner chose to run the three checks himself from [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md), as a VM practice run on synthetic copies only |
 | Internal audit, management review | Planned |
 
 ```mermaid
 flowchart LR
   A[Owner emails run packet<br/>gate ticket, BOL/POD, fuel receipt] --> S[Staging<br/>hash, classify, TEST vs real]
   W[Weekly settlement PDF] --> S
-  S --> P[Parsers<br/>PDF text, OCR for photos]
-  P --> L[CSV run ledger<br/>one row per run, append only]
-  P --> H[Hashed store<br/>originals + SHA-256 manifest + audit log]
-  L --> M[Thursday matcher<br/>by load number, flags only]
+  subgraph WS[Shared, persistent Linux workspace used by the owner's AI assistants - local, not cloud storage]
+    S --> P[Parsers<br/>PDF text, OCR for photos]
+    P --> L[CSV run ledger<br/>one row per run, maintained by the finance assistant]
+    P --> H[Hashed store<br/>originals + SHA-256 manifest + audit log]
+    L --> M[Thursday matcher<br/>by load number, flags only]
+    BK[(Ledger backups<br/>same folder as the ledger)]
+    L --- BK
+  end
   W --> M
   M --> F[Finance review<br/>owner approves any dispute]
-  H -.-> D[(Local-only storage<br/>owner decision 2026-12-20)]
 ```
 
 ## Repository layout

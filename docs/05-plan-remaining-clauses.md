@@ -64,10 +64,18 @@ owner: Lamont
 ## Storage decision and its effect on this plan (owner decision, 2026-12-20)
 
 - **Decision.** Local-only storage for now. No cloud drive and no S3.
-- **Retention length.** Not stated in that answer; still open (3 or 7 years). See POA&M ISO-01.
+- **Retention length.** Decided 2026-12-20: **7 years**. Local-only storage has no retention lock, so enforcement stays Partial or Planned (R-07, R-15, ISO-14).
 - **Effect.** The controls that waited on the storage decision are now assessed against local storage. None moved to Implemented.
   Local-only storage leaves backup, offsite-copy and retention protection weaker than locked cloud storage would, so these stay Partial or Planned
   and are tracked as risk R-15 and POA&M ISO-14.
 - **Internal audit (9.2).** Include R-15 and ISO-14 in the audit sample, and check that the three owner-run evidence checks were done on synthetic data only.
 - **Management review (9.3).** Review whether local-only storage still meets the retention and availability needs, and decide on an offline backup medium.
 - **Improvement (10).** Record the backup-medium decision and any corrective action from the evidence checks in the POA&M.
+
+## Ledger location correction (2026-12-20)
+
+- The production run ledger, its backups and the matcher/intake tooling are on a shared, persistent Linux workspace used by the owner's AI assistants (local, not cloud storage). They are not on the owner's Mac or in the lab VM.
+- The owner owns the ledger; the finance assistant maintains it as custodian.
+- The three hands-on checks stay a VM practice run on synthetic data (docs/07). Evidence from the practice run does not by itself prove controls on the production ledger.
+- **Internal audit (9.2).** Add R-15 (backups in the same folder), R-16 (assistant write access) and R-17 (workspace replacement) to the audit sample.
+- **Management review (9.3).** Decide on a backup location outside the ledger folder and the shared workspace, and confirm which assistants may write to the ledger.
