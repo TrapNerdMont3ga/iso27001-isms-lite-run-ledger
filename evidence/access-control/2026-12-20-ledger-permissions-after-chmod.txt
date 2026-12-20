@@ -1,0 +1,26 @@
+ISO-16 production ledger permissions after tightening (metadata only)
+Date checked: 2026-12-20, 11:41 AM ET
+Checked with: stat (permissions and owner only; file contents not read)
+Change made by: not by this project; reported as done and verified at 11:41 AM ET after the finance assistant confirmed its tooling runs as the shared account
+
+Before (observed 2026-12-20, earlier the same day):
+  ledger folder            755
+  production ledger        644
+  ledger backup copy 1     644
+  ledger backup copy 2     644
+
+After (verified 2026-12-20 11:41 AM ET):
+  ledger folder            700  owner assistant-account:assistant-account  drwx------
+  production ledger        600  owner assistant-account:assistant-account  -rw-------
+  ledger backup copy 1     600  owner assistant-account:assistant-account  -rw-------
+  ledger backup copy 2     600  owner assistant-account:assistant-account  -rw-------
+
+What this means:
+  Other local accounts can no longer enter the folder or read the files.
+  All AI assistants run as the same account (assistant-account), so these permissions do not separate one assistant from another.
+  Which assistants may write to the ledger is an administrative rule, not a technical control.
+
+Unverified item:
+  The platform's file-upload path to Drive may need the permissions loosened if it ever fails. Not tested.
+
+Paths are intentionally omitted from this evidence file.

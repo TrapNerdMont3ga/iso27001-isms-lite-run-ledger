@@ -21,9 +21,9 @@ owner: Lamont
 | D8 | Publication | Whether and when to publish (after a final personal-details check) | Open |
 | D9 | Hands-on evidence | Owner runs the checks, or support prepares them | **Decided 2026-12-20: owner runs the three checks from the runbook, on synthetic copies** |
 | D10 | Which machine holds the local store | Owner's Mac, or the Ubuntu VM in UTM | **Resolved 2026-12-20: neither.** The production ledger, its backups and the tooling are on a shared, persistent Linux workspace used by the owner's AI assistants (local, not cloud storage) |
-| D11 | Backup location and medium outside the ledger folder and the shared workspace | Reuse an existing external drive, buy one (needs spend approval), or accept the risk | **Open.** POA&M ISO-14 |
-| D12 | Which AI assistants may write to the production ledger | Confirm the custodian (finance assistant) and any others; limit write access where possible | **Open.** POA&M ISO-15 |
-| D13 | Tightening production ledger permissions (folder metadata showed 755/644) | Approve a change, or accept and record | **Open.** Touches real data, so owner approval needed |
+| D11 | Backup location and medium outside the ledger folder and the shared workspace | Reuse an existing external drive, buy one (needs spend approval), or accept the risk | **Deferred by owner 2026-12-20: decide later.** R-15 and ISO-14 stay Open |
+| D12 | Which AI assistants may write to the production ledger | Confirm the custodian (finance assistant) and any others | **Decided 2026-12-20: only the finance assistant and the matcher.** Procedural rule, no technical enforcement (ISO-15, ISO-17) |
+| D13 | Tightening production ledger permissions | Approve a change, or accept and record | **Approved and done:** verified 2026-12-20 11:41 AM ET, folder 700, ledger and backups 600 (ISO-16 Closed) |
 | D14 | Workspace replacement during maintenance | Confirm what a replacement keeps | **Open.** Assumption, R-17 |
 
 ## Hands-on evidence (Phase 2)
@@ -36,4 +36,4 @@ The owner runs these three checks from [07-hands-on-evidence-runbook.md](07-hand
 
 Because storage is local-only, a passed restore test shows the backup can be restored, but it does **not** close the offsite-copy and retention gap (R-15, ISO-14).
 
-After the checks: decide the backup location and medium (D11), assistant write access (D12), write the incident procedure, then prepare the internal audit.
+After the checks: decide the backup location and medium (D11), write the incident procedure, then prepare the internal audit.

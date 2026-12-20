@@ -21,6 +21,7 @@ and tax and audit support stays trustworthy for its full retention period.
 2. **Integrity.** Originals are hashed on intake. The ledger is append-only: corrections are new entries, not silent overwrites. Stored files are checked against the manifest on a schedule.
 3. **Availability.** Records, the manifest and the audit log have at least one tested backup copy, separate from the working copy.
 4. **Least privilege.** Each person, tool or connector gets only the access needed for its role. Read-only access is the default for automation.
+5a. **Ledger writers.** Only the finance assistant and the matcher may write to the production ledger (owner decision 2026-12-20). This is a procedural rule; all assistants run as the same OS account, so it is enforced by documentation and review, not by the file system.
 5. **Owner approval.** Changes to accounts, storage, sharing, connector permissions, retention settings, and any spend need the owner's explicit approval.
 6. **Human decisions.** Automated steps flag problems; they do not decide pay, send disputes or split fuel costs. Finance reviews flags and the owner approves actions.
 7. **Retention and disposal.** Records are kept for **7 years** (owner decision, 2026-12-20). Storage is local-only, and local storage has no retention lock, so keeping records for 7 years depends on backups, permissions and careful handling rather than a storage lock. Disposal after that is planned and approved, never automatic.
