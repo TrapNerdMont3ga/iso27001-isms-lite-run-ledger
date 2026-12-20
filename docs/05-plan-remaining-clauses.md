@@ -22,7 +22,7 @@ owner: Lamont
 | 6.2 | Security objectives and planning | Candidate objectives in doc 02; targets to set |
 | 6.3 | Planning of changes | Planned |
 | 7.1 to 7.5 | Resources, competence, awareness, communication, documented information | Planned; document control by git history |
-| 8.1 to 8.3 | Operation, risk assessment and treatment in practice | Planned (Phase 2 evidence) |
+| 8.1 to 8.3 | Operation, risk assessment and treatment in practice | Planned. Owner runs the three evidence checks from docs/07 on synthetic copies (ISO-02, ISO-04, ISO-05) |
 | 9.1 | Monitoring, measurement, analysis, evaluation | Planned |
 | 9.2 | Internal audit | Planned (below) |
 | 9.3 | Management review | Planned (below) |
@@ -31,7 +31,7 @@ owner: Lamont
 ## 9.2 Internal audit (planned)
 
 - **Goal.** Check that the ISMS meets ISO/IEC 27001:2022 clauses 4 to 10 and the organization's own rules, and that controls in the SoA work as described.
-- **Program.** One full audit per year; a smaller audit after any major change (for example the storage decision) or incident.
+- **Program.** One full audit per year; a smaller audit after any major change (for example a change to storage or backup arrangements) or incident.
 - **Independence.** The auditor should not audit their own work (see doc 04).
 - **Inputs.** Scope, policy, risk register, SoA, POA&M, evidence folder, git history.
 - **Method.** Sample controls from each Annex A theme; for each, ask for evidence and record Conforming / Minor nonconformity / Major nonconformity / Observation.
@@ -57,6 +57,17 @@ owner: Lamont
 | Phase | Content | State |
 |---|---|---|
 | 1 | Scaffold and core documents (this repository) | Draft, done locally |
-| 2 | Hands-on evidence: access control, backup/restore test, log and hash review; set objectives; incident procedure | Planned |
+| 2 | Hands-on evidence: access control, backup/restore test, log and hash review (owner runs docs/07 on synthetic copies); set objectives; incident procedure; decide offline backup medium for local-only storage (ISO-14) | Planned; runbook drafted |
 | 3 | Internal audit, management review, corrective actions, SoA status updates | Planned |
 | 4 | Owner review for publication (sanitized) | Planned; needs owner approval |
+
+## Storage decision and its effect on this plan (owner decision, 2026-12-20)
+
+- **Decision.** Local-only storage for now. No cloud drive and no S3.
+- **Retention length.** Not stated in that answer; still open (3 or 7 years). See POA&M ISO-01.
+- **Effect.** The controls that waited on the storage decision are now assessed against local storage. None moved to Implemented.
+  Local-only storage leaves backup, offsite-copy and retention protection weaker than locked cloud storage would, so these stay Partial or Planned
+  and are tracked as risk R-15 and POA&M ISO-14.
+- **Internal audit (9.2).** Include R-15 and ISO-14 in the audit sample, and check that the three owner-run evidence checks were done on synthetic data only.
+- **Management review (9.3).** Review whether local-only storage still meets the retention and availability needs, and decide on an offline backup medium.
+- **Improvement (10).** Record the backup-medium decision and any corrective action from the evidence checks in the POA&M.

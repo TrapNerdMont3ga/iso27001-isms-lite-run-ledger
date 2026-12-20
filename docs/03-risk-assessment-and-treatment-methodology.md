@@ -75,7 +75,7 @@ wrong for each asset's confidentiality, integrity and availability (loss, theft,
 
 ## 6. Review
 
-Re-assess at least yearly, after any incident, and after the storage decision, since several risks change depending on where the ledger lives.
+Re-assess at least yearly, after any incident, and whenever the storage decision changes. The owner chose local-only storage on 2026-12-20; the risk register was updated for it, including new risk R-15 (no offsite copy, no retention lock).
 
 ## 7. Results of the first assessment (Draft)
 

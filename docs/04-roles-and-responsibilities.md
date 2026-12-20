@@ -33,7 +33,7 @@ Roles are named by function so no personal names appear.
 |---|---|---|---|---|
 | Approve policy and scope | A/R | I | C | I |
 | Maintain risk register | A | C | R | I |
-| Storage decision | A/R | C | C | I |
+| Storage and backup-medium decisions | A/R | C | C | I |
 | Access review | A | I | R | C |
 | Backup and restore test | A | I | R | C |
 | Log and hash review | A | C | R | C |

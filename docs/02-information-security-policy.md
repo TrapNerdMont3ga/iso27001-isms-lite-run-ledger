@@ -23,7 +23,7 @@ and tax and audit support stays trustworthy for its full retention period.
 4. **Least privilege.** Each person, tool or connector gets only the access needed for its role. Read-only access is the default for automation.
 5. **Owner approval.** Changes to accounts, storage, sharing, connector permissions, retention settings, and any spend need the owner's explicit approval.
 6. **Human decisions.** Automated steps flag problems; they do not decide pay, send disputes or split fuel costs. Finance reviews flags and the owner approves actions.
-7. **Retention and disposal.** Records are kept for the chosen retention period (3 to 7 years, pending decision). Disposal after that is planned and approved, never automatic.
+7. **Retention and disposal.** Records are kept for the chosen retention period (3 to 7 years, length still pending decision). Storage is local-only (owner decision 2026-12-20), so retention depends on backups and careful handling rather than a storage lock. Disposal after that is planned and approved, never automatic.
 8. **Test data.** Test or sample documents are marked TEST and kept out of tax-support storage and pay matching.
 9. **Incidents.** Suspected loss, exposure or tampering is recorded and handled under a written incident procedure (to be written, see POA&M).
 10. **Continual improvement.** Risks, controls and this policy are reviewed at least yearly and after any incident or major change.

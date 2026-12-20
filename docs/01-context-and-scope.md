@@ -34,7 +34,7 @@ The ledger never decides pay, files a dispute or sends mail.
 | One-person business; the owner also drives long hours | Little time for security tasks; controls must be simple and scheduled. Segregation of duties is limited (see doc 04) |
 | Business records double as tax evidence | Records must stay intact and readable for 3 to 7 years |
 | Ledger is a Phase 0 local prototype | Most controls are designed, not yet operating |
-| Storage location not yet chosen | Several controls (access, encryption, immutability, backup target) depend on this decision |
+| Storage is local-only (owner decision 2026-12-20; no cloud drive, no S3) | Access relies on local user accounts and file permissions; there is no retention lock, and backups and any offsite copy must be arranged locally (risk R-15) |
 | Free Tier / no-spend rule | Prefer built-in and open-source controls; any paid storage needs owner approval |
 
 **External issues**
@@ -42,7 +42,7 @@ The ledger never decides pay, files a dispute or sends mail.
 | Issue | Effect on information security |
 |---|---|
 | Tax and fuel-tax record-keeping expectations (retention commonly at least 3 years; 7 years is the conservative end) | Retention and protection of records (Annex A 5.31, 5.33) |
-| Dependence on cloud email and storage providers | Supplier and cloud-service controls (5.19 to 5.23) |
+| Dependence on the cloud email provider (storage is local-only) | Supplier and cloud-service controls (5.19 to 5.23) for email |
 | Phishing and account takeover aimed at small businesses | Email account security, MFA, awareness |
 | Carrier disputes over pay | Integrity of records and evidence collection (5.28) matter |
 | Portfolio publication | Public material must use synthetic data only |
@@ -57,12 +57,12 @@ The ledger never decides pay, files a dispute or sends mail.
 | Carrier / settlement sender | Receives only approved, accurate dispute or document requests (sent only by the owner) |
 | Terminals and document-capture app | Source of documents; their systems are outside the boundary |
 | Tax authority and fuel-tax (IFTA) auditors | Complete, unaltered records kept for the retention period |
-| Email and storage providers (suppliers) | Account security depends partly on their controls and terms |
+| Email provider (supplier) | Account security depends partly on their controls and terms |
 | Customers / shippers | Business data on bills of lading handled confidentially |
 | Portfolio reviewers and hiring managers | Honest claims; no real business or personal data published |
 
 ## 4.3 Scope of the ISMS
 
 The scope statement, the System Boundary block, and what is in and out of scope are in the [README](../README.md#isms-scope-statement-draft-for-owner-approval).
-The scope is **Draft** until the owner approves it. Interfaces that are designed but not enabled (email intake label, storage connectors)
+The scope is **Draft** until the owner approves it. Interfaces that are designed but not enabled (email intake label, connectors)
 are inside the scope as planned components, and their controls are marked Planned.

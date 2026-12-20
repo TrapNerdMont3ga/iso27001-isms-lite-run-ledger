@@ -1,6 +1,6 @@
 # ISO/IEC 27001:2022 ISMS-lite: OptiPrim3 Run Ledger
 
-**Status:** Draft (Phase 1: scaffold and core documents, 2026-12-20). Nothing here has been audited or certified.
+**Status:** Draft (Phase 1: scaffold and core documents, updated 2026-12-20 with owner decisions). Nothing here has been audited or certified.
 **Owner:** Lamont
 **Brand:** Prim3Secured
 **Cost:** $0. Documents and CSV registers only. No sign-ups, no cloud resources, no spend.
@@ -29,7 +29,7 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 > The ISMS covers the confidentiality, integrity and availability of the OptiPrim3 run ledger: the intake of run-packet documents
 > (gate ticket, bill of lading / proof of delivery, fuel receipt) and weekly carrier settlement statements; the parsing, hashing and
 > matching steps; the CSV run ledger and match reports; the hashed store of original documents with its manifest and append-only audit log;
-> and the people, endpoints and storage services that handle them. The organization is a single-owner trucking business.
+> and the people, endpoints and local storage that handle them. The organization is a single-owner trucking business.
 
 ### System Boundary
 
@@ -37,10 +37,10 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 |---|---|
 | Organization | Single-owner trucking business (referred to as OptiPrim3) |
 | In-scope system | Run ledger: intake, parsers, hashed store, CSV ledger, Thursday settlement matcher |
-| Ledger build state | Phase 0 local prototype (design, parsers, local hashed store, matcher, tests). Email intake automation, cloud or Drive storage, and any connector access are **designed only, not built** |
-| Ledger storage | **Pending owner decision**: local-only, private cloud drive, or object storage with retention lock (or a mix). Storage-dependent controls are marked "Pending storage decision" |
-| Retention need | 3 to 7 years for tax, fuel-tax (IFTA) and per-diem support; exact length **pending owner decision** |
-| Locations | Owner's own devices and the build environment; any cloud service is pending the storage decision |
+| Ledger build state | Phase 0 local prototype (design, parsers, local hashed store, matcher, tests). Email intake automation and any connector access are **designed only, not built** |
+| Ledger storage | **Local-only** (owner decision, 2026-12-20): no cloud drive and no S3. The controls that were waiting on this decision are resolved for local storage; backup, offsite-copy and retention gaps stay Partial or Planned (risk R-15, POA&M ISO-14) |
+| Retention need | 3 to 7 years for tax, fuel-tax (IFTA) and per-diem support; exact length **still pending owner decision** (the 2026-12-20 answer settled storage only) |
+| Locations | Owner's own devices and local storage. Which machine holds the local store (owner's Mac or the Ubuntu VM) is **to be confirmed**. Email intake uses the owner's email provider |
 | Interfaces (designed, not enabled) | Owner's email inbox (intake label/filter), document-capture app, carrier settlement sender |
 | Data in this repository | **Synthetic examples only.** No real settlements, load numbers, amounts, names, addresses or account details |
 | Assessment basis | ISO/IEC 27001:2022 clauses 4 to 10 and Annex A (2022); SOC 2 Trust Services Criteria as a crosswalk only |
@@ -53,7 +53,7 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 - The CSV run ledger, match reports and exception flags.
 - Parser, hasher and matcher code and its configuration.
 - Endpoints used to capture, send or review ledger documents (owner phone and computer).
-- Accounts that can reach ledger data (email, storage), once chosen.
+- Accounts that can reach ledger data (email account, local user accounts on the machine holding the store).
 - The people who use or support the ledger (owner, finance reviewer, technical support).
 
 ### Out of scope
@@ -73,7 +73,7 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 | Statement of Applicability (93 controls) | Draft; **0 Implemented**, 22 Partial, 63 Planned, 8 Not applicable (each exclusion justified in the SoA) |
 | SOC 2 crosswalk | Draft mapping only; not a SOC 2 report |
 | POA&M | Draft; all items Open |
-| Hands-on evidence | **None collected yet** (planned for Phase 2) |
+| Hands-on evidence | **None collected yet.** Owner chose to run the three checks himself from [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md), on synthetic copies only |
 | Internal audit, management review | Planned |
 
 ```mermaid
@@ -86,7 +86,7 @@ flowchart LR
   L --> M[Thursday matcher<br/>by load number, flags only]
   W --> M
   M --> F[Finance review<br/>owner approves any dispute]
-  H -.-> D[(Storage backend<br/>pending owner decision)]
+  H -.-> D[(Local-only storage<br/>owner decision 2026-12-20)]
 ```
 
 ## Repository layout
@@ -99,6 +99,7 @@ flowchart LR
 | [docs/04-roles-and-responsibilities.md](docs/04-roles-and-responsibilities.md) | Clause 5.3: roles, including segregation-of-duties limits in a one-person business |
 | [docs/05-plan-remaining-clauses.md](docs/05-plan-remaining-clauses.md) | Plan for internal audit (9.2), management review (9.3), improvement (10) |
 | [docs/06-next-steps.md](docs/06-next-steps.md) | Phase 2 hands-on evidence steps and owner decisions needed |
+| [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md) | Owner runbook: ISO-02 access check, ISO-04 backup/restore test, ISO-05 integrity/log review, on synthetic copies |
 | [grc/asset-register.csv](grc/asset-register.csv) | Information and supporting assets, owner role, classification |
 | [grc/risk-register.csv](grc/risk-register.csv) | Risks with likelihood, impact, score, treatment and Annex A links |
 | [grc/statement-of-applicability.csv](grc/statement-of-applicability.csv) | All 93 Annex A (2022) controls: applicable, justification, status |

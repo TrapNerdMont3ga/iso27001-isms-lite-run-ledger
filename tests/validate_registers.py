@@ -117,6 +117,14 @@ for p in sorted(ROOT.rglob("*")):
         for m in rx.finditer(text):
             errors.append(f"{p.relative_to(ROOT)}: possible {label}: {m.group(0)}")
 
+# Storage decision recorded: no file may still be waiting on it
+for p in sorted(ROOT.rglob("*")):
+    if p.is_file() and ".git" not in p.parts and p.suffix in {".md", ".csv"}:
+        if "pending storage decision" in p.read_text(encoding="utf-8").lower():
+            errors.append(f"{p.relative_to(ROOT)}: still says 'pending storage decision' after the 2026-12-20 local-only decision")
+if not (ROOT / "docs" / "07-hands-on-evidence-runbook.md").exists():
+    errors.append("runbook docs/07-hands-on-evidence-runbook.md missing")
+
 if errors:
     print("FAIL")
     print("\n".join(errors))

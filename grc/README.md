@@ -17,10 +17,10 @@ owner: Lamont
 | File | Rows | Notes |
 |---|---|---|
 | asset-register.csv | 15 assets | Synthetic descriptions only |
-| risk-register.csv | 14 risks | Scores are draft estimates for owner review |
-| statement-of-applicability.csv | 93 controls | Status values: Implemented, Partial, Planned, Not applicable |
+| risk-register.csv | 15 risks | Scores are draft estimates for owner review. R-15 (no offsite copy, no retention lock) was added after the local-only storage decision |
+| statement-of-applicability.csv | 93 controls | Status values: Implemented, Partial, Planned, Not applicable. Storage column records the local-only decision of 2026-12-20 |
 | soc2-crosswalk.csv | 44 criteria | Security, Availability, Confidentiality, Processing Integrity; Privacy not selected |
-| poam.csv | 13 items | All Open; target dates left for the owner |
+| poam.csv | 14 items | All Open; target dates left for the owner. ISO-14 covers the local-only backup/offsite/retention gap |
 
 Multi-value cells use `;` as the separator. Annex A titles are paraphrased, not quoted from the standard.
 Validate with `python3 tests/validate_registers.py`.
