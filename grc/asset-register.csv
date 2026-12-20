@@ -1,0 +1,16 @@
+asset_id,asset_name,asset_type,description,owner_role,classification,confidentiality,integrity,availability,location_or_state,related_risks,notes
+AST-01,Intake mailbox,Service,Owner's email inbox that receives run packets and weekly settlement PDFs,Owner,Confidential,High,Medium,Medium,"In use; intake label/filter designed, not created",R-03;R-09;R-13,"Connector access designed read-only, not granted"
+AST-02,Run-packet originals,Information,"Gate ticket, bill of lading / proof of delivery, fuel receipt (PDF or photo)",Owner,Confidential,Medium,High,High,Received by email; stored in hashed store,R-01;R-06;R-11,Tax and per-diem support
+AST-03,Weekly settlement statements,Information,Carrier settlement PDFs with pay lines and deductions,Owner,Confidential,High,High,High,Received by email; stored in hashed store,R-01;R-02;R-04,Financial data; never public
+AST-04,CSV run ledger,Information,One row per run with evidence pointers,Owner,Confidential,High,High,High,Working file maintained outside the matcher,R-02;R-04;R-05,Matcher does not write to it
+AST-05,Match reports and flags,Information,Dated report of matched runs and exceptions,Finance reviewer,Confidential,High,High,Medium,Generated per settlement,R-02;R-05,Reviewed by finance; owner approves actions
+AST-06,Hashed store of originals,Storage,Copies of original files kept by content hash,Owner,Confidential,High,High,High,Local prototype store; final backend pending storage decision,R-01;R-06;R-07;R-11,Storage-dependent
+AST-07,SHA-256 manifest,Information,"Hash, size, type, TEST flag and ingest time for each stored file",Owner,Internal,Low,High,High,Local prototype,R-04;R-11,Basis of integrity checks
+AST-08,Append-only audit log,Information,"Log of ingest, hash, classify, match and status events",Owner,Internal,Low,High,Medium,Local prototype,R-04;R-11,Never rewritten or deleted by design
+AST-09,"Parser, hasher and matcher code",Software,"Scripts that parse, hash, store and match",Technical operator,Internal,Low,High,Medium,Local prototype with tests,R-05;R-12,Version control planned for ledger code
+AST-10,Owner phone,Endpoint,"Captures photos of gate tickets, BOLs and fuel receipts",Owner,Confidential,Medium,Medium,Medium,In use,R-03;R-08;R-13,Also holds email app
+AST-11,Owner computer,Endpoint,Reviews ledger and reports; may hold local copies,Owner,Confidential,High,Medium,Medium,In use,R-01;R-08,Endpoint controls apply
+AST-12,Build environment,System,Environment where the Phase 0 prototype and local store run,Technical operator,Confidential,High,High,Medium,Hosts local prototype store,R-01;R-06;R-12,Not published
+AST-13,Account credentials and MFA,Credential,Sign-in credentials and MFA for email and any storage account,Owner,Restricted,High,High,Medium,Held by owner,R-03;R-09,Never stored in the repo
+AST-14,Storage service (pending),Service,"Final ledger storage: local, private cloud drive, or object storage with retention lock",Owner,Confidential,High,High,High,Pending owner decision,R-01;R-06;R-07;R-10,Storage-dependent
+AST-15,ISMS documentation and registers,Information,"This repository: policies, registers, POA&M, evidence",Owner,Public (synthetic only),Low,Medium,Low,Local git repository,R-02,Must stay free of real data

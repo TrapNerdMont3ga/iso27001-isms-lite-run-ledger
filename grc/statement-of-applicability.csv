@@ -1,0 +1,94 @@
+control_id,theme,control_title_paraphrased,applicable,justification,implementation_status,evidence_or_basis,related_risks,storage_dependency,poam_ids
+A.5.1,Organizational,"Security policies written, approved and reviewed",Y,Sets direction for protecting ledger records,Partial,Draft policy in docs/02; not yet approved by owner,R-14,None,ISO-10
+A.5.2,Organizational,Security roles and duties assigned,Y,"Owner, finance reviewer and technical operator need clear duties",Partial,Draft roles in docs/04; not yet approved,R-09,None,ISO-10
+A.5.3,Organizational,Separate duties so no one controls a whole risky process alone,Y,One-person business; compensating controls needed,Planned,"Compensating controls (append-only log, owner approvals) described, not evidenced",R-04,None,ISO-05
+A.5.4,Organizational,Management requires staff and helpers to follow security rules,Y,Support roles handle ledger data,Planned,No recorded instruction to support roles yet,R-02,None,
+A.5.5,Organizational,Keep contact routes with authorities,Y,Needed if records are exposed or a tax audit occurs,Planned,No contact list yet,R-14,None,ISO-06
+A.5.6,Organizational,Keep contact with security interest groups or forums,Y,Low-cost way to learn of new threats for a small business,Planned,None,R-13,None,
+A.5.7,Organizational,Gather and use threat intelligence,Y,Phishing and account takeover target small businesses,Planned,None,R-03;R-13,None,
+A.5.8,Organizational,Build security into project work,Y,Ledger and ISMS are projects with approval gates,Partial,Ledger design lists Tier 2 approvals; not formalized as an ISMS procedure,R-09,None,
+A.5.9,Organizational,Keep an inventory of information and assets with owners,Y,Risk assessment starts from assets,Partial,Draft asset register in grc/asset-register.csv,R-01,Partial,
+A.5.10,Organizational,Rules for acceptable use of information and assets,Y,Endpoints and accounts handle confidential records,Planned,Covered briefly by policy statements; no topic-specific rules yet,R-08,None,
+A.5.11,Organizational,Return assets when a role or arrangement ends,Y,Applies if a support role or device changes,Planned,None,R-08,None,
+A.5.12,Organizational,Classify information by sensitivity and need,Y,Financial records vs internal logs vs public portfolio material,Partial,Design defines sensitive vs public categories; not formalized,R-02,None,
+A.5.13,Organizational,Label information by its classification,Y,Helps keep real records out of public material,Planned,No labeling scheme yet,R-02,None,
+A.5.14,Organizational,Protect information when it is transferred,Y,Documents move by email and possibly to cloud storage,Planned,"Transfer paths designed only; provider encryption in transit assumed, not evidenced",R-13;R-10,Partial,
+A.5.15,Organizational,Access control rules based on business and security needs,Y,Ledger records must be readable only by allowed roles,Partial,Local prototype store restricted to owner; final rules depend on storage,R-01;R-09;R-10,Pending storage decision,ISO-02
+A.5.16,Organizational,Manage the full life cycle of identities,Y,Owner and support identities on email and storage accounts,Planned,No identity inventory yet,R-01;R-09,Pending storage decision,ISO-02
+A.5.17,Organizational,Manage passwords and other authentication secrets,Y,Account takeover is a key risk,Planned,No evidence of password manager use recorded,R-03,None,ISO-03
+A.5.18,Organizational,"Grant, review and remove access rights",Y,Support roles should have read-only access,Planned,No access review performed,R-01;R-09,Pending storage decision,ISO-02
+A.5.19,Organizational,Manage security in supplier relationships,Y,Email and storage providers hold ledger data,Planned,Suppliers not yet listed or reviewed,R-10,Partial,ISO-13
+A.5.20,Organizational,Put security requirements in supplier agreements,Y,Provider terms govern data protection,Planned,Provider terms not reviewed,R-10,Partial,ISO-13
+A.5.21,Organizational,Manage security across the ICT supply chain,Y,Open-source parsers and OCR tools are dependencies,Planned,Dependencies not inventoried,R-12,None,
+A.5.22,Organizational,Monitor and review supplier services and changes,Y,Provider changes can affect storage and email security,Planned,None,R-10,Partial,ISO-13
+A.5.23,Organizational,"Security for buying, using and leaving cloud services",Y,Cloud email in use; cloud storage is an option,Planned,Storage choice pending; cloud security checklist not written,R-07;R-10,Pending storage decision,ISO-01
+A.5.24,Organizational,Plan and prepare for incident management,Y,"Loss, exposure or tampering needs a known response",Planned,No incident procedure yet,R-14,None,ISO-06
+A.5.25,Organizational,Assess events and decide if they are incidents,Y,Needed to triage suspicious email or log findings,Planned,No incident procedure yet,R-14,None,ISO-06
+A.5.26,Organizational,Respond to incidents,Y,Needed to contain and recover,Planned,No incident procedure yet,R-14,None,ISO-06
+A.5.27,Organizational,Learn from incidents,Y,Feeds corrective action,Planned,No incident log yet,R-14,None,ISO-06
+A.5.28,Organizational,Collect and preserve evidence,Y,Pay disputes and tax support rely on intact originals,Partial,Prototype hashes originals and keeps an append-only audit log; evidence procedure not written,R-04,Partial,ISO-05
+A.5.29,Organizational,Keep security working during disruption,Y,Records must stay protected during outages or device loss,Planned,None,R-06;R-14,Partial,ISO-07
+A.5.30,Organizational,ICT readiness for business continuity,Y,Ledger must be recoverable within an acceptable time,Planned,No backup/restore test recorded,R-06;R-14,Partial,ISO-04
+A.5.31,Organizational,"Identify and meet legal, regulatory and contract requirements",Y,Tax and fuel-tax record retention,Partial,Retention need (3 to 7 years) documented; length not decided,R-07,None,ISO-01
+A.5.32,Organizational,Respect intellectual property rights,Y,Uses licensed software and copyrighted standards,Partial,Project paraphrases ISO text and cites sources; software license list not made,R-12,None,
+A.5.33,Organizational,"Protect records from loss, damage, falsification and early disposal",Y,Core purpose of the ledger,Partial,Prototype hashed store and manifest; retention and backend pending,R-04;R-07;R-11,Pending storage decision,ISO-01
+A.5.34,Organizational,Privacy and protection of personal data,Y,Documents can contain driver and contact details,Planned,No privacy handling note yet,R-02,None,
+A.5.35,Organizational,Independent review of security,Y,Internal audit gives independent check,Planned,Auditor not chosen; audit planned,R-14,None,ISO-11
+A.5.36,Organizational,Check compliance with policies and standards,Y,Needed to confirm controls operate,Planned,None yet,R-14,None,ISO-11
+A.5.37,Organizational,Documented operating procedures,Y,"Intake, hashing, matching, backup and review need repeatable steps",Partial,Ledger design describes steps; operating procedures not written as runbooks,R-05,Partial,
+A.6.1,People,Background checks before granting access,Y,Applies if support roles get access to records,Planned,No screening approach defined for support roles,R-01,None,
+A.6.2,People,Security duties in agreements with workers or helpers,Y,Support roles handle confidential records,Planned,None,R-02,None,
+A.6.3,People,Security awareness and training,Y,Owner and support roles need phishing and data-handling awareness,Planned,No awareness record; learning legends in this repo support learning,R-03;R-13,None,
+A.6.4,People,Disciplinary process for security breaches,N,Single-owner business with no employees in scope; support roles are governed by owner direction and access removal instead,Not applicable,Excluded with justification,R-02,None,
+A.6.5,People,Security duties after a role ends or changes,Y,Support roles or tools may change,Planned,None,R-01,None,
+A.6.6,People,Confidentiality or non-disclosure agreements,Y,Third parties or helpers may see records,Planned,None,R-02,None,
+A.6.7,People,Secure remote working,Y,Owner works from the truck and other locations,Planned,No remote-working rules recorded,R-08,None,ISO-08
+A.6.8,People,Reporting security events,Y,Support roles must report suspected issues,Planned,No reporting route defined,R-14,None,ISO-06
+A.7.1,Physical,Physical security boundaries,Y,Devices and any local storage sit in owner-controlled spaces,Planned,None,R-08,Partial,
+A.7.2,Physical,Control physical entry,Y,Protects devices and local storage,Planned,None,R-08,Partial,
+A.7.3,Physical,"Secure offices, rooms and facilities",Y,Home or office where devices are kept,Planned,None,R-08,Partial,
+A.7.4,Physical,Monitor premises for unauthorized access,N,"No dedicated premises or monitoring in scope; device-level protection (8.1, 7.9) covers the risk",Not applicable,Excluded with justification,R-08,None,
+A.7.5,Physical,Protect against physical and environmental threats,Y,"Fire, water or heat can destroy local copies",Planned,Off-device backup planned,R-06,Partial,ISO-04
+A.7.6,Physical,Rules for working in secure areas,N,No secure areas are defined for this scope,Not applicable,Excluded with justification,R-08,None,
+A.7.7,Physical,Clear desk and clear screen,Y,Printed settlements or unlocked screens can expose records,Planned,None,R-02;R-08,None,
+A.7.8,Physical,Place and protect equipment,Y,Phone and laptop used in the truck and elsewhere,Planned,None,R-08,None,ISO-08
+A.7.9,Physical,Protect equipment used off premises,Y,Owner devices leave home regularly,Planned,No evidence of device protection recorded,R-06;R-08,None,ISO-08
+A.7.10,Physical,Manage storage media through its life,Y,"Local disks, phone storage and backups hold records",Planned,None,R-06;R-07,Partial,
+A.7.11,Physical,Protect supporting utilities,N,"No owned facilities or servers in scope; cloud providers manage their own utilities (covered by 5.19, 5.23)",Not applicable,Excluded with justification,R-06,None,
+A.7.12,Physical,Protect power and network cabling,N,No owned cabling infrastructure in scope,Not applicable,Excluded with justification,R-06,None,
+A.7.13,Physical,Maintain equipment,Y,Devices holding or capturing records need updates and care,Planned,None,R-08;R-12,None,ISO-08
+A.7.14,Physical,Secure disposal or reuse of equipment,Y,Old phones or disks may hold ledger records,Planned,No disposal procedure,R-08,None,
+A.8.1,Technological,Protect user endpoint devices,Y,Phone and computer capture and review records,Planned,"Lock, encryption and update state not evidenced",R-08,None,ISO-08
+A.8.2,Technological,Restrict and manage privileged access,Y,Admin rights on storage and accounts must be limited,Planned,Depends on storage choice,R-01;R-09,Pending storage decision,ISO-02
+A.8.3,Technological,Restrict access to information,Y,Least privilege on ledger files and storage,Partial,Local prototype file permissions restricted to owner; final storage pending,R-01,Pending storage decision,ISO-02
+A.8.4,Technological,Control access to source code,Y,Parser and matcher code affects integrity,Planned,Code location and access not documented for the ISMS,R-12,None,
+A.8.5,Technological,Secure authentication,Y,MFA protects email and storage accounts,Planned,MFA state not evidenced,R-03,Partial,ISO-03
+A.8.6,Technological,Manage capacity,Y,Storage quota limits could block intake,Planned,Volume estimate exists in design; no monitoring,R-06,Pending storage decision,
+A.8.7,Technological,Protect against malware,Y,Email attachments and photos are parsed,Planned,Malware protection state not evidenced,R-12;R-13,None,ISO-09
+A.8.8,Technological,Manage technical vulnerabilities,Y,"OS, PDF and OCR tools need patching",Planned,No patch record,R-12,None,ISO-09
+A.8.9,Technological,Manage configurations,Y,Storage and account settings must be known and checked,Planned,Configuration baseline depends on storage choice,R-10,Pending storage decision,ISO-01
+A.8.10,Technological,Delete information when no longer needed,Y,Disposal after retention must be controlled,Planned,Disposal planned as approved process; not defined,R-07,Pending storage decision,ISO-01
+A.8.11,Technological,Mask sensitive data,Y,Public portfolio material must not show real records,Partial,Publication rule requires synthetic data only; check not yet automated,R-02,None,
+A.8.12,Technological,Prevent data leakage,Y,Stops real records reaching public places,Partial,Publication rule and repo ignore patterns; no review evidence yet,R-02,None,
+A.8.13,Technological,Back up information and test restores,Y,Single-copy loss is a high-impact risk,Planned,No backup or restore test recorded,R-04;R-06,Partial,ISO-04
+A.8.14,Technological,Redundancy of processing facilities,Y,Availability of records for review and audits,Planned,Depends on storage choice,R-06,Pending storage decision,ISO-04
+A.8.15,Technological,"Produce, store and protect logs",Y,Audit trail for ingest and changes,Partial,Prototype append-only audit log; protection and review not evidenced,R-04,Partial,ISO-05
+A.8.16,Technological,Monitor systems for unusual activity,Y,Detects tampering or account misuse,Planned,No scheduled log or hash review yet,R-03;R-04,Partial,ISO-05
+A.8.17,Technological,Synchronize clocks,Y,Timestamps in manifest and audit log must be reliable,Planned,Time zone convention documented; clock sync not checked,R-04,None,
+A.8.18,Technological,Restrict privileged utility programs,Y,Admin tools could alter or delete records,Planned,None,R-04,Partial,
+A.8.19,Technological,Control software installation on operational systems,Y,Unwanted software can leak or alter data,Planned,None,R-12,None,ISO-09
+A.8.20,Technological,Secure networks,Y,"Devices connect over home, mobile and public networks",Planned,None,R-08,None,
+A.8.21,Technological,Secure network services,Y,Cloud email and storage are network services,Planned,Provider settings not reviewed,R-10,Partial,
+A.8.22,Technological,Separate networks into segments,N,"No owned networks or servers in scope; separation is handled by account and storage access rules (5.15, 8.3)",Not applicable,Excluded with justification,R-10,None,
+A.8.23,Technological,Filter web access,N,No managed network or endpoints fleet; malware and phishing risk handled by 8.7 and 6.3,Not applicable,Excluded with justification,R-13,None,
+A.8.24,Technological,Define and apply cryptography rules,Y,Hashing for integrity; encryption at rest and in transit for confidentiality,Partial,SHA-256 hashing used in prototype; encryption at rest depends on storage choice,R-01;R-04,Pending storage decision,ISO-01
+A.8.25,Technological,Secure development life cycle,Y,Ledger code handles financial records,Partial,Design-first approach and tests exist; life cycle not documented,R-05,None,
+A.8.26,Technological,Define application security requirements,Y,Parser and matcher need integrity and access requirements,Partial,"Design states append-only, flags-only and no-send rules",R-05,None,
+A.8.27,Technological,Secure architecture and engineering principles,Y,Least privilege and append-only design,Partial,Design applies least privilege and append-only principles; not yet implemented beyond prototype,R-09,Partial,
+A.8.28,Technological,Secure coding,Y,Parsing untrusted PDFs and images,Planned,No secure coding review recorded,R-13,None,
+A.8.29,Technological,Security testing in development and acceptance,Y,Checks parser and matcher behavior,Partial,Prototype has functional tests on samples; security tests not defined,R-05,None,
+A.8.30,Technological,Outsourced development,N,No outsourced development; code is built in-house,Not applicable,Excluded with justification,R-12,None,
+A.8.31,Technological,"Separate development, test and production",Y,Test documents must not mix with real records,Partial,TEST flag separates samples in design; environments not formally separated,R-11,None,
+A.8.32,Technological,Change management,Y,Changes to parsers or storage can affect integrity,Planned,Approval gates described; no change log for ledger,R-12,None,
+A.8.33,Technological,Protect test information,Y,Test documents and portfolio examples must stay synthetic,Partial,TEST documents excluded from matching; public examples synthetic by rule,R-11;R-02,None,
+A.8.34,Technological,Protect systems during audit testing,Y,Future audits must not alter records,Planned,Use read-only copies for audits,R-04,None,ISO-11

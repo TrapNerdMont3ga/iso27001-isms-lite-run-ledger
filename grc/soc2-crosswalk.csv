@@ -1,0 +1,45 @@
+tsc_category,tsc_criterion,criterion_plain_meaning,annex_a_controls,relevance_to_run_ledger,mapping_status,notes
+Security (Common Criteria),CC1.1,Commitment to integrity and ethics,A.5.1;A.5.4,Relevant,Partial,Draft policy
+Security (Common Criteria),CC1.2,Oversight by management,A.5.2;A.5.35,Relevant,Planned,Management review planned (doc 05)
+Security (Common Criteria),CC1.3,"Structure, authority and responsibility",A.5.2;A.5.3,Relevant,Partial,Draft roles (doc 04)
+Security (Common Criteria),CC1.4,Competence,A.6.3,Relevant,Planned,
+Security (Common Criteria),CC1.5,Accountability,A.5.2;A.5.4,Relevant,Partial,Owner accountable for all risks
+Security (Common Criteria),CC2.1,Quality information for internal control,A.5.9;A.5.37;A.8.15,Relevant,Partial,Registers drafted; logs in prototype
+Security (Common Criteria),CC2.2,Internal communication of security duties,A.5.1;A.6.8,Relevant,Partial,Draft policy
+Security (Common Criteria),CC2.3,External communication,A.5.5;A.5.14,Relevant,Planned,
+Security (Common Criteria),CC3.1,Clear objectives,A.5.1,Relevant,Partial,Candidate objectives in doc 02
+Security (Common Criteria),CC3.2,Identify and analyze risk,A.5.7;A.8.8,Relevant,Partial,Draft risk register (14 risks)
+Security (Common Criteria),CC3.3,Consider fraud risk,A.5.3;A.8.15,Relevant,Planned,Pay-record tampering covered by R-04
+Security (Common Criteria),CC3.4,Identify and assess change,A.8.32,Relevant,Planned,
+Security (Common Criteria),CC4.1,Ongoing and separate evaluations,A.5.35;A.5.36;A.8.16,Relevant,Planned,Internal audit planned
+Security (Common Criteria),CC4.2,Evaluate and communicate deficiencies,A.5.36,Relevant,Planned,POA&M drafted
+Security (Common Criteria),CC5.1,Control activities that reduce risk,A.5.1;A.8.9,Relevant,Partial,
+Security (Common Criteria),CC5.2,Technology general controls,A.8.9;A.8.32,Relevant,Planned,Pending storage decision
+Security (Common Criteria),CC5.3,Policies put into action,A.5.1;A.5.37,Relevant,Planned,
+Security (Common Criteria),CC6.1,Logical access security,A.5.15;A.5.16;A.8.2;A.8.3;A.8.5,Relevant,Partial,Local prototype permissions only; pending storage decision
+Security (Common Criteria),CC6.2,Register and authorize new users,A.5.16;A.5.18,Relevant,Planned,
+Security (Common Criteria),CC6.3,"Grant, change and remove access by role",A.5.18;A.8.2,Relevant,Planned,Pending storage decision
+Security (Common Criteria),CC6.4,Restrict physical access,A.7.1;A.7.2;A.7.3,Relevant,Planned,
+Security (Common Criteria),CC6.5,Secure disposal of assets,A.7.10;A.7.14;A.8.10,Relevant,Planned,
+Security (Common Criteria),CC6.6,Protect against outside threats at boundaries,A.8.20;A.8.21;A.8.7,Relevant,Planned,
+Security (Common Criteria),CC6.7,Protect information in transit and on removable media,A.5.14;A.7.10;A.8.24,Relevant,Planned,
+Security (Common Criteria),CC6.8,Prevent or detect malicious software,A.8.7;A.8.19,Relevant,Planned,POA&M ISO-09
+Security (Common Criteria),CC7.1,Detect vulnerabilities and configuration changes,A.8.8;A.8.9,Relevant,Planned,
+Security (Common Criteria),CC7.2,Monitor for anomalies,A.8.15;A.8.16,Relevant,Partial,Prototype audit log; no review yet
+Security (Common Criteria),CC7.3,Evaluate security events,A.5.25,Relevant,Planned,POA&M ISO-06
+Security (Common Criteria),CC7.4,Respond to incidents,A.5.24;A.5.26;A.5.28,Relevant,Planned,POA&M ISO-06
+Security (Common Criteria),CC7.5,Recover from incidents,A.5.26;A.5.29;A.8.13,Relevant,Planned,POA&M ISO-04
+Security (Common Criteria),CC8.1,"Authorize, test and approve changes",A.8.32;A.8.25;A.8.29;A.8.31,Relevant,Partial,Design approval gates; prototype tests
+Security (Common Criteria),CC9.1,Mitigate disruption risks,A.5.29;A.5.30,Relevant,Planned,POA&M ISO-07
+Security (Common Criteria),CC9.2,Manage vendor and partner risk,A.5.19;A.5.20;A.5.21;A.5.22;A.5.23,Relevant,Planned,POA&M ISO-13
+Availability,A1.1,Manage capacity and demand,A.8.6;A.8.14,Relevant: records must be reachable for review and audits,Planned,Pending storage decision
+Availability,A1.2,"Environmental protection, backup and recovery",A.7.5;A.8.13;A.5.30,Relevant: originals are tax support,Planned,POA&M ISO-04
+Availability,A1.3,Test recovery plan,A.5.30;A.8.13,Relevant,Planned,POA&M ISO-04
+Confidentiality,C1.1,Identify and protect confidential information,A.5.12;A.5.13;A.5.33;A.5.34;A.8.24,Relevant: settlements and pay data are confidential,Partial,Classification described; encryption pending storage decision
+Confidentiality,C1.2,Dispose of confidential information,A.8.10;A.7.14;A.5.33,Relevant,Planned,Retention length pending
+Processing Integrity,PI1.1,Quality of information for processing,A.8.26;A.5.37,Relevant: ledger accuracy drives pay checks,Partial,"Design rules: printed amounts only, blanks stay blank"
+Processing Integrity,PI1.2,Complete and accurate inputs,A.8.26;A.8.33,Relevant: OCR and TEST documents,Partial,OCR flag and TEST exclusion designed
+Processing Integrity,PI1.3,"Processing is complete, accurate and timely",A.8.26;A.8.29,Relevant: Thursday matching,Partial,Prototype matcher with tests
+Processing Integrity,PI1.4,Output delivered completely and accurately,A.5.28;A.8.15,Relevant: match reports and flags,Partial,Prototype match report; finance review
+Processing Integrity,PI1.5,Stored inputs and outputs stay complete and accurate,A.5.33;A.8.13;A.8.15,Relevant: hashed store and manifest,Partial,SHA-256 manifest in prototype; verification not scheduled
+Privacy,P-series,Personal information privacy criteria,A.5.34,Not selected: personal data is incidental; handled under Confidentiality and A.5.34,Not assessed,Can be added later if owner chooses

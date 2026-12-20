@@ -1,0 +1,10 @@
+# Real ledger data never belongs in this repo
+real-data/
+*.real.*
+store/
+
+# OS and Python noise
+.DS_Store
+__pycache__/
+*.pyc
+*.bak
