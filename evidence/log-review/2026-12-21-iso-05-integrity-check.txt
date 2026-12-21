@@ -1,0 +1,9 @@
+ISO-05 integrity and log review (synthetic data)
+Mon Dec 21 08:45:33 PM UTC 2026
+originals/bol-SYN-0001.txt: OK
+originals/fuel-SYN-0001.txt: OK
+originals/gate-ticket-SYN-0001.txt: OK
+originals/settlement-SYN-W01.txt: OK
+  4 audit_log.jsonl
+  4 manifest.sha256
+  8 total

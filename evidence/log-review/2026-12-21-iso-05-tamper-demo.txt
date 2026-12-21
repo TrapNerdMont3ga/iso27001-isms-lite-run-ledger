@@ -1,0 +1,7 @@
+ISO-05 tamper demo on restored copy (synthetic data)
+Mon Dec 21 08:48:11 PM UTC 2026
+originals/bol-SYN-0001.txt: FAILED
+originals/fuel-SYN-0001.txt: OK
+originals/gate-ticket-SYN-0001.txt: OK
+originals/settlement-SYN-W01.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match

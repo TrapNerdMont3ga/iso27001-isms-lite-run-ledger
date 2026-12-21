@@ -28,6 +28,8 @@ owner: Lamont
 
 ## Hands-on evidence (Phase 2)
 
+**Update 2026-12-21:** the owner completed all 30 steps in the VM on synthetic data. ISO-02, ISO-04 and ISO-05 are Partial: the procedures are validated, and the same checks on the real ledger remain open. See [../evidence/review-2026-12-21.md](../evidence/review-2026-12-21.md).
+
 The owner runs these three checks from [07-hands-on-evidence-runbook.md](07-hands-on-evidence-runbook.md), as a **VM practice run on synthetic copies only**, never real financial data. The production ledger is on the shared assistant workspace, not in the VM.
 
 1. **ISO-02 access-permission check** on the ledger store: record folder and file permissions, list who can reach them, compare with the roles in doc 04. Evidence: `evidence/access-control/`. Annex A 5.15, 5.16, 5.18, 8.2, 8.3.

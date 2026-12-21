@@ -20,7 +20,7 @@ owner: Lamont
 | risk-register.csv | 17 risks | Scores are draft estimates for owner review. R-15 covers backups kept in the same folder and no offsite copy; R-16 assistant write access; R-17 workspace replacement (assumption) |
 | statement-of-applicability.csv | 93 controls | Status values: Implemented, Partial, Planned, Not applicable. Storage column records the local-only decision of 2026-12-20 |
 | soc2-crosswalk.csv | 44 criteria | Security, Availability, Confidentiality, Processing Integrity; Privacy not selected |
-| poam.csv | 17 items | 16 Open, 1 Closed (ISO-16); target dates left for the owner. ISO-14 covers backup separation and offsite copy; ISO-15 covers assistant write access |
+| poam.csv | 17 items | 13 Open, 3 Partial (ISO-02, ISO-04, ISO-05), 1 Closed (ISO-16); target dates left for the owner. ISO-14 covers backup separation and offsite copy; ISO-15 covers assistant write access |
 
 Multi-value cells use `;` as the separator. Annex A titles are paraphrased, not quoted from the standard.
 Validate with `python3 tests/validate_registers.py`.

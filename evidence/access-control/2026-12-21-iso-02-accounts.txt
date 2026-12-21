@@ -1,0 +1,1 @@
+ISO-02: number of normal login accounts on the VM: 1

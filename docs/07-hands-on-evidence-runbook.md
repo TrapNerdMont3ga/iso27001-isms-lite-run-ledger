@@ -1,7 +1,7 @@
 ---
 title: Hands-on Evidence Runbook (ISO-02 access check, ISO-04 backup and restore test, ISO-05 integrity and log review)
 date: 2026-12-20
-status: Draft (not yet run; no evidence collected)
+status: Draft (practice run completed by the owner; evidence reviewed 2026-12-21, see ../evidence/review-2026-12-21.md)
 owner: Lamont
 ---
 

@@ -1,0 +1,12 @@
+ISO-02 access-permission check (synthetic data)
+Sun Dec 20 06:15:33 PM UTC 2026
+700 drwx------ .
+700 drwx------ originals
+600 -rw------- originals/bol-SYN-0001.txt
+600 -rw------- originals/fuel-SYN-0001.txt
+600 -rw------- originals/gate-ticket-SYN-0001.txt
+600 -rw------- originals/settlement-SYN-W01.txt
+600 -rw------- manifest.sha256
+600 -rw------- audit_log.jsonl
+600 -rw------- run_ledger-SYNTHETIC.csv
+Review: MATCHES roles doc. Only the owner can read/change the store (folders 700, files 600). Only 1 login account exists, so no separate finance-reviewer account and no other account can reach the files.

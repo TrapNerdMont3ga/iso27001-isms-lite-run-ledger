@@ -57,7 +57,7 @@ owner: Lamont
 | Phase | Content | State |
 |---|---|---|
 | 1 | Scaffold and core documents (this repository) | Draft, done locally |
-| 2 | Hands-on evidence: access control, backup/restore test, log and hash review (owner runs docs/07 on synthetic copies); set objectives; incident procedure; decide offline backup medium for local-only storage (ISO-14) | Planned; runbook drafted |
+| 2 | Hands-on evidence: access control, backup/restore test, log and hash review (owner runs docs/07 on synthetic copies); set objectives; incident procedure; decide offline backup medium for local-only storage (ISO-14) | Practice run completed 2026-12-21 on synthetic data; ISO-02, ISO-04, ISO-05 Partial; real-ledger checks open |
 | 3 | Internal audit, management review, corrective actions, SoA status updates | Planned |
 | 4 | Owner review for publication (sanitized) | Planned; needs owner approval |
 
