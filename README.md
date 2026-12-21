@@ -72,7 +72,7 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 | Asset register, risk register | Draft |
 | Statement of Applicability (93 controls) | Draft; **0 Implemented**, 27 Partial, 58 Planned, 8 Not applicable (each exclusion justified in the SoA) |
 | SOC 2 crosswalk | Draft mapping only; not a SOC 2 report |
-| POA&M | Draft; 17 items: 13 Open, 3 Partial (ISO-02, ISO-04, ISO-05), 1 Closed (ISO-16) |
+| POA&M | Draft; 17 items: 12 Open, 3 Partial (ISO-02, ISO-04, ISO-05), 1 Approved, in progress (ISO-17), 1 Closed (ISO-16) |
 | Hands-on evidence | **Practice run complete (2026-12-21).** The owner finished all 30 runbook steps in the VM on synthetic data. ISO-02, ISO-04 and ISO-05 are **Partial**: the procedures are validated, and checks on the real ledger remain open. See the evidence index below |
 | Internal audit, management review | Planned |
 
@@ -119,6 +119,7 @@ Review of the evidence: [evidence/review-2026-12-21.md](evidence/review-2026-12-
 | [docs/05-plan-remaining-clauses.md](docs/05-plan-remaining-clauses.md) | Plan for internal audit (9.2), management review (9.3), improvement (10) |
 | [docs/06-next-steps.md](docs/06-next-steps.md) | Phase 2 hands-on evidence steps and owner decisions needed |
 | [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md) | Owner runbook: ISO-02 access check, ISO-04 backup/restore test, ISO-05 integrity/log review, on synthetic copies |
+| [docs/08-change-log-procedure.md](docs/08-change-log-procedure.md) | ISO-17 ledger change log procedure (Draft, approved 2026-12-21) |
 | [grc/asset-register.csv](grc/asset-register.csv) | Information and supporting assets, owner role, classification |
 | [grc/risk-register.csv](grc/risk-register.csv) | Risks with likelihood, impact, score, treatment and Annex A links |
 | [grc/statement-of-applicability.csv](grc/statement-of-applicability.csv) | All 93 Annex A (2022) controls: applicable, justification, status |

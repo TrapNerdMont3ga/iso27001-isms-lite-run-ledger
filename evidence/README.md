@@ -18,3 +18,5 @@ email addresses, hostnames, usernames, IP addresses or account IDs.
 | [review-2026-12-21.md](review-2026-12-21.md) | Review of the practice-run evidence against ISO-02, ISO-04 and ISO-05 |
 
 The practice run used synthetic copies only, following [../docs/07-hands-on-evidence-runbook.md](../docs/07-hands-on-evidence-runbook.md).
+
+Redaction note: in the 2026-12-20 permission evidence, the shared assistant account name is replaced with a placeholder ("<account>"); history was rewritten so earlier commits do not contain it either.

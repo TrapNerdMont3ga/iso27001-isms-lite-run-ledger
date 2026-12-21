@@ -10,14 +10,14 @@ Before (observed 2026-12-20, earlier the same day):
   ledger backup copy 2     644
 
 After (verified 2026-12-20 11:41 AM ET):
-  ledger folder            700  owner assistant-account:assistant-account  drwx------
-  production ledger        600  owner assistant-account:assistant-account  -rw-------
-  ledger backup copy 1     600  owner assistant-account:assistant-account  -rw-------
-  ledger backup copy 2     600  owner assistant-account:assistant-account  -rw-------
+  ledger folder            700  owner <account>:<group> (account name redacted, see evidence README)  drwx------
+  production ledger        600  owner <account>:<group> (account name redacted, see evidence README)  -rw-------
+  ledger backup copy 1     600  owner <account>:<group> (account name redacted, see evidence README)  -rw-------
+  ledger backup copy 2     600  owner <account>:<group> (account name redacted, see evidence README)  -rw-------
 
 What this means:
   Other local accounts can no longer enter the folder or read the files.
-  All AI assistants run as the same account (assistant-account), so these permissions do not separate one assistant from another.
+  All AI assistants run as the same account (name redacted, see evidence README), so these permissions do not separate one assistant from another.
   Which assistants may write to the ledger is an administrative rule, not a technical control.
 
 Unverified item:

@@ -11,3 +11,6 @@ __pycache__/
 
 # Internal note with exact paths: never commit or publish
 INTERNAL-*
+
+# Internal real-ledger raw outputs and plans
+INTERNAL-real-ledger-raw/
