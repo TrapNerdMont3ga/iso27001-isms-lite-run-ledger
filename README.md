@@ -73,7 +73,7 @@ and close POA&M items. See [docs/06-next-steps.md](docs/06-next-steps.md).
 | Statement of Applicability (93 controls) | Draft; **0 Implemented**, 27 Partial, 58 Planned, 8 Not applicable (each exclusion justified in the SoA) |
 | SOC 2 crosswalk | Draft mapping only; not a SOC 2 report |
 | POA&M | Draft; 17 items: 12 Open, 3 Partial (ISO-02, ISO-04, ISO-05), 1 Approved, in progress (ISO-17), 1 Closed (ISO-16) |
-| Hands-on evidence | **Practice run complete (2026-12-21).** The owner finished all 30 runbook steps in the VM on synthetic data. ISO-02, ISO-04 and ISO-05 are **Partial**: the procedures are validated, and checks on the real ledger remain open. See the evidence index below |
+| Hands-on evidence | **Practice run complete, and real-ledger checks run (2026-12-21).** The owner finished all 30 runbook steps in the VM on synthetic data. Read-only checks on the real ledger then passed for ISO-02 (access) and ISO-04 (restore); ISO-05 has a real-ledger baseline. ISO-02, ISO-04 and ISO-05 stay **Partial**: recurring schedules, a separate backup copy (ISO-14) and the change log (ISO-17) are still open. See the evidence index below |
 | Internal audit, management review | Planned |
 
 ```mermaid
@@ -92,19 +92,29 @@ flowchart LR
   M --> F[Finance review<br/>owner approves any dispute]
 ```
 
-## Hands-on evidence: complete (practice run, 2026-12-21)
+## Hands-on evidence: practice run and real-ledger checks (2026-12-21)
 
 The owner completed all 30 steps of [docs/07-hands-on-evidence-runbook.md](docs/07-hands-on-evidence-runbook.md) in the Ubuntu lab VM on **synthetic data**.
 This validates the three check procedures. It does not show that the real ledger is backed up, access-reviewed or integrity-checked on a schedule.
 
 > **Learning legend.** A **practice run** tests that a procedure works, using made-up data. **Evidence** is the saved output of that run.
-> A POA&M item marked **Partial** has part done (here, the procedure) and part still open (here, the same check on the real ledger).
+> A POA&M item marked **Partial** has part done and part still open. For these three checks, the procedure and the first real-ledger run are done; recurring schedules and related items (ISO-14, ISO-17) remain open.
 
 | Check | Result | POA&M | Evidence |
 |---|---|---|---|
 | ISO-02 access-permission check | Passed on synthetic data: folders 700, files 600, 1 VM login account | Partial | [permissions](evidence/access-control/2026-12-21-iso-02-permissions.txt), [account count](evidence/access-control/2026-12-21-iso-02-accounts.txt), [screenshot, redacted](evidence/access-control/2026-12-21-iso-02-screenshot-01.png) |
 | ISO-04 backup and restore test | Passed on synthetic data: restored originals 4 of 4 OK | Partial | [restore test (primary evidence)](evidence/backup-restore/2026-12-21-iso-04-restore-test.txt) |
 | ISO-05 integrity and log review | Passed on synthetic data: 4 of 4 OK, log complete, tamper detected | Partial | [integrity check](evidence/log-review/2026-12-21-iso-05-integrity-check.txt), [audit log](evidence/log-review/2026-12-21-iso-05-audit-log-synthetic.jsonl), [tamper demo](evidence/log-review/2026-12-21-iso-05-tamper-demo.txt), [review note](evidence/log-review/2026-12-21-iso-05-review-note.md), [screenshot step 22, redacted](evidence/log-review/2026-12-21-iso-05-integrity-screenshot-01.png), [tamper screenshot, redacted](evidence/log-review/2026-12-21-iso-05-tamper-screenshot-01.png) |
+
+### Real-ledger checks (read-only, 2026-12-21, 4:58 PM ET)
+
+| Check | Result | POA&M | Still open | Evidence |
+|---|---|---|---|---|
+| ISO-02 access-permission check | Passed: folder 700, 3 of 3 files 600, all owned by the shared assistant account | Partial | Recurring access-review schedule; review of assistant access and the writer rule (ISO-15) | [real-ledger access summary](evidence/access-control/2026-12-21-iso-02-real-ledger-access-summary.md) |
+| ISO-04 backup and restore test | Passed: 2 of 2 backup copies restored to a temporary folder match the originals; temporary copy deleted | Partial | Backup schedule; copy outside the ledger folder and shared workspace (ISO-14) | [real-ledger restore summary](evidence/backup-restore/2026-12-21-iso-04-real-ledger-restore-summary.md) |
+| ISO-05 integrity baseline | Baseline created for 3 files (ledger and 2 backups), all 600; no comparison yet | Partial | Scheduled review with at least one comparison run; change log (ISO-17) | [real-ledger integrity summary](evidence/log-review/2026-12-21-iso-05-real-ledger-integrity-summary.md), [review note](evidence/log-review/2026-12-21-iso-05-real-ledger-review-note.md) |
+
+The real-ledger checks read file metadata and hashes only. Raw outputs are kept internally and not committed. The summaries are sanitized: no hashes of real files, amounts, load numbers, paths or names.
 
 Review of the evidence: [evidence/review-2026-12-21.md](evidence/review-2026-12-21.md). Screenshots were redacted (solid black boxes over the VM prompt) and stripped of metadata.
 
@@ -126,7 +136,7 @@ Review of the evidence: [evidence/review-2026-12-21.md](evidence/review-2026-12-
 | [grc/soc2-crosswalk.csv](grc/soc2-crosswalk.csv) | Annex A controls mapped to SOC 2 Trust Services Criteria |
 | [grc/poam.csv](grc/poam.csv) | Plan of Action and Milestones for the gaps |
 | [tests/validate_registers.py](tests/validate_registers.py) | Checks CSVs parse, SoA has exactly 93 rows, statuses are valid, no leaks |
-| [evidence/](evidence/) | Sanitized hands-on evidence from the VM practice run, plus the evidence review |
+| [evidence/](evidence/) | Sanitized hands-on evidence from the VM practice run and the real-ledger checks, plus the evidence review |
 
 ## Learning legend
 
