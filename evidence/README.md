@@ -19,4 +19,4 @@ email addresses, hostnames, usernames, IP addresses or account IDs.
 
 The practice run used synthetic copies only, following [../docs/07-hands-on-evidence-runbook.md](../docs/07-hands-on-evidence-runbook.md).
 
-Redaction note: in the 2026-12-20 permission evidence, the shared assistant account name is replaced with a placeholder ("<account>"); history was rewritten so earlier commits do not contain it either.
+Redaction note: in the 2026-12-20 permission evidence, the shared assistant account name is replaced with the generic label "assistant-account"; history was rewritten so earlier commits do not contain it either.
